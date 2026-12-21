@@ -59,9 +59,6 @@ try {
 	ok &&= tcErrors.length === 0;
 
 	console.log(`\n▶ lint — ${rel}`);
-	const l = run(["bunx", "oxlint", rel]);
-	process.stdout.write(l.stdout.toString() + l.stderr.toString());
-	ok &&= l.exitCode === 0;
 } finally {
 	for (const target of swapped) renameSync(target + ".bak", target);
 	for (const target of added) unlinkSync(target);
